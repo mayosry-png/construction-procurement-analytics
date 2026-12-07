@@ -72,9 +72,10 @@ const FYS = [2024, 2025];
 let sel = {fy: -1, agency: -1, state: -1};
 const fmtUSD = v => v >= 1e9 ? '$' + (v/1e9).toFixed(2) + 'B' : v >= 1e6 ? '$' + (v/1e6).toFixed(1) + 'M' : '$' + Math.round(v).toLocaleString();
 const fmtInt = v => Math.round(v).toLocaleString();
-const LAYOUT = {paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{color:'#c9d6ea', size:12},
+// Plotly mutates the layout object it is given, so every chart gets a fresh copy.
+const LAYOUT = () => ({paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{color:'#c9d6ea', size:12},
   margin:{l:64,r:16,t:10,b:44}, xaxis:{gridcolor:'#24324a', zeroline:false}, yaxis:{gridcolor:'#24324a', zeroline:false},
-  hoverlabel:{bgcolor:'#1b2536', bordercolor:'#24324a', font:{color:'#e8eef8'}}};
+  hoverlabel:{bgcolor:'#1b2536', bordercolor:'#24324a', font:{color:'#e8eef8'}}});
 const CFG = {displayModeBar:false, responsive:true};
 
 function filtered(){ return R.filter(r => (sel.fy < 0 || r[0] === sel.fy) && (sel.agency < 0 || r[1] === sel.agency) && (sel.state < 0 || r[2] === sel.state)); }
@@ -114,7 +115,7 @@ function draw(rows){
   const fy = byKey(rows, 0);
   Plotly.react('c1', [{type:'bar', x:[0,1].map(i=>'FY'+FYS[i]), y:[0,1].map(i=>(fy.get(i)||{v:0}).v),
     marker:{color:'#4ea1ff'}, text:[0,1].map(i=>fmtUSD((fy.get(i)||{v:0}).v)), textposition:'outside',
-    hovertemplate:'%{x}<br>%{text}<extra></extra>'}], LAYOUT, CFG);
+    hovertemplate:'%{x}<br>%{text}<extra></extra>'}], Object.assign(LAYOUT(), {margin:{l:64,r:16,t:34,b:44}, yaxis:{gridcolor:'#24324a', range:[0,56000000000]}}), CFG);
 
   // top agencies
   const ag = byKey(rows, 1);
@@ -122,7 +123,7 @@ function draw(rows){
   Plotly.react('c2', [{type:'bar', orientation:'h', y:agArr.map(a=>D.agency[a.k]), x:agArr.map(a=>a.v),
     marker:{color:'#41d6a7'}, customdata:agArr.map(a=>a.n),
     hovertemplate:'%{y}<br>%{x:$,.0f}<br>%{customdata} awards<extra></extra>'}],
-    Object.assign({}, LAYOUT, {margin:{l:210,r:24,t:10,b:44}, xaxis:{gridcolor:'#24324a', tickformat:'$.2s'}}), CFG);
+    Object.assign(LAYOUT(), {margin:{l:265,r:24,t:26,b:44}, xaxis:{gridcolor:'#24324a', tickformat:'$.2s'}}), CFG);
 
   // size bands
   const sb = byKey(rows, 4);
@@ -130,7 +131,7 @@ function draw(rows){
   Plotly.react('c3', [
     {type:'bar', name:'share of awards', x:bands, y:bands.map((_,i)=>100*((sb.get(i)||{n:0}).n)/(rows.length||1)), marker:{color:'#4ea1ff'}},
     {type:'bar', name:'share of value', x:bands, y:bands.map((_,i)=>100*((sb.get(i)||{v:0}).v)/total), marker:{color:'#ffb454'}}
-  ], Object.assign({}, LAYOUT, {barmode:'group', legend:{orientation:'h', y:1.12}, yaxis:{gridcolor:'#24324a', ticksuffix:'%'}}), CFG);
+  ], Object.assign(LAYOUT(), {barmode:'group', legend:{orientation:'h', y:1.12}, yaxis:{gridcolor:'#24324a', ticksuffix:'%'}}), CFG);
 
   // concentration curve
   const sorted = rows.map(r=>r[5]).sort((a,b)=>b-a);
@@ -138,7 +139,7 @@ function draw(rows){
   sorted.forEach((v,i)=>{ cum+=v; if (i%Math.max(1,Math.floor(sorted.length/400))===0) { xs.push(100*(i+1)/sorted.length); ys.push(100*cum/total); } });
   Plotly.react('c4', [{type:'scatter', mode:'lines', x:xs, y:ys, line:{color:'#4ea1ff', width:2},
     fill:'tozeroy', fillcolor:'rgba(78,161,255,.12)', hovertemplate:'top %{x:.1f}% of awards<br>%{y:.1f}% of value<extra></extra>'}],
-    Object.assign({}, LAYOUT, {xaxis:{title:'awards, largest first (%)', gridcolor:'#24324a'}, yaxis:{title:'cumulative value (%)', gridcolor:'#24324a'}}), CFG);
+    Object.assign(LAYOUT(), {xaxis:{title:'awards, largest first (%)', gridcolor:'#24324a'}, yaxis:{title:'cumulative value (%)', gridcolor:'#24324a'}}), CFG);
 
   // offers distribution (sample)
   const smp = rows.filter(r=>r[6]>=0);
@@ -147,28 +148,28 @@ function draw(rows){
   Plotly.react('c5', [{type:'bar', x:buckets.map(b=>b[2]+' offers'), y:counts, marker:{color:'#4ea1ff'},
     text:counts.map((c,i)=>smp.length? (100*c/smp.length).toFixed(0)+'%':''), textposition:'outside',
     hovertemplate:'%{x}<br>%{y} awards<extra></extra>'}],
-    Object.assign({}, LAYOUT, {yaxis:{gridcolor:'#24324a', title:'awards in sample'}}), CFG);
+    Object.assign(LAYOUT(), {yaxis:{gridcolor:'#24324a', title:'awards in sample'}}), CFG);
 
   // single-offer by size band
   const so = bands.map((_,i)=>{ const g = smp.filter(r=>r[4]===i); return {n:g.length, p: g.length? 100*g.filter(r=>r[6]===1).length/g.length : 0}; });
   Plotly.react('c6', [{type:'bar', x:bands, y:so.map(s=>s.p), marker:{color:'#ffb454'},
     text:so.map(s=>s.n ? s.p.toFixed(0)+'%  (n='+s.n+')' : 'n=0'), textposition:'outside',
     hovertemplate:'%{x}<br>%{text}<extra></extra>'}],
-    Object.assign({}, LAYOUT, {yaxis:{gridcolor:'#24324a', ticksuffix:'%', range:[0,100]}}), CFG);
+    Object.assign(LAYOUT(), {yaxis:{gridcolor:'#24324a', ticksuffix:'%', range:[0,100]}}), CFG);
 
   // states
   const st = byKey(rows, 2);
   const stArr = [...st.entries()].map(([k,o])=>({k, v:o.v})).sort((a,b)=>b.v-a.v).slice(0,12).sort((a,b)=>a.v-b.v);
   Plotly.react('c7', [{type:'bar', orientation:'h', y:stArr.map(s=>D.state[s.k]), x:stArr.map(s=>s.v),
     marker:{color:'#7b8cff'}, hovertemplate:'%{y}<br>%{x:$,.0f}<extra></extra>'}],
-    Object.assign({}, LAYOUT, {margin:{l:150,r:24,t:10,b:44}, xaxis:{gridcolor:'#24324a', tickformat:'$.2s'}}), CFG);
+    Object.assign(LAYOUT(), {margin:{l:165,r:24,t:26,b:44}, xaxis:{gridcolor:'#24324a', tickformat:'$.2s'}}), CFG);
 
   // naics
   const nx = byKey(rows, 3);
   const nxArr = [...nx.entries()].map(([k,o])=>({k, v:o.v})).filter(a=>a.k>=0).sort((a,b)=>a.v-b.v);
   Plotly.react('c8', [{type:'bar', orientation:'h', y:nxArr.map(a=>D.naics[a.k]), x:nxArr.map(a=>a.v),
     marker:{color:'#41d6a7'}, hovertemplate:'%{y}<br>%{x:$,.0f}<extra></extra>'}],
-    Object.assign({}, LAYOUT, {margin:{l:230,r:24,t:10,b:44}, xaxis:{gridcolor:'#24324a', tickformat:'$.2s'}}), CFG);
+    Object.assign(LAYOUT(), {margin:{l:300,r:24,t:26,b:44}, xaxis:{gridcolor:'#24324a', tickformat:'$.2s'}}), CFG);
 }
 
 function initFilters(){
