@@ -54,8 +54,8 @@ median $100,063.
    65.9% of the value (29,464 awards, $64.17B),
    followed by Department of Homeland Security at 8.5%.
 4. **One in three awards had a single offer.** In the sample, 35.0% of awards
-   received exactly one offer; 35.0% got one, 15.3% got two,
-   and 3.6% drew eleven or more. Median offers: 2.
+   received exactly one offer and 15.3% got two; only 3.6%
+   drew eleven or more. Median offers: 2.
 5. **Small awards are the least competitive.** Single-offer share runs
    46.8% for awards under $25k against
    26.1% for awards of $2M-$10M. Small jobs

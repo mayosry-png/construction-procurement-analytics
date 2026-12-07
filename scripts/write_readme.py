@@ -72,8 +72,8 @@ median ${fy[2025]['median_award_usd']:,.0f}.
    {ag[0]['share_of_value_pct']}% of the value ({ag[0]['awards']:,} awards, ${ag[0]['value_usd']/1e9:,.2f}B),
    followed by {ag[1]['agency']} at {ag[1]['share_of_value_pct']}%.
 4. **One in three awards had a single offer.** In the sample, {comp['single_offer_share_pct']}% of awards
-   received exactly one offer; {off['1 offer']['share_pct']}% got one, {off['2 offers']['share_pct']}% got two,
-   and {off['11+ offers']['share_pct']}% drew eleven or more. Median offers: {comp['median_offers']:.0f}.
+   received exactly one offer and {off['2 offers']['share_pct']}% got two; only {off['11+ offers']['share_pct']}%
+   drew eleven or more. Median offers: {comp['median_offers']:.0f}.
 5. **Small awards are the least competitive.** Single-offer share runs
    {sband.get('< $25k',{}).get('single_offer_share_pct','-')}% for awards under $25k against
    {sband.get('$2M-$10M',{}).get('single_offer_share_pct','-')}% for awards of $2M-$10M. Small jobs
