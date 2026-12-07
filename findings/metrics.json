@@ -1,0 +1,337 @@
+{
+  "coverage": {
+    "awards": 57220,
+    "total_obligated_usd": 97435780361.07,
+    "fiscal_years": [
+      2024,
+      2025
+    ],
+    "median_award_usd": 103082.73,
+    "mean_award_usd": 1702827.34,
+    "p90_award_usd": 2075137.31,
+    "largest_award_usd": 2579933143.8,
+    "recipients": 10288,
+    "agencies": 44,
+    "states": 59
+  },
+  "by_fiscal_year": [
+    {
+      "fiscal_year": 2024,
+      "awards": 30203,
+      "value_usd": 49525813358.45,
+      "median_award_usd": 106043.0
+    },
+    {
+      "fiscal_year": 2025,
+      "awards": 27017,
+      "value_usd": 47909967002.62,
+      "median_award_usd": 100063.0
+    }
+  ],
+  "concentration": {
+    "top_1pct_of_awards_share_of_value": 53.2,
+    "top_10pct_of_awards_share_of_value": 86.5,
+    "top_10_recipients_share_of_value": 17.1,
+    "recipients_with_awards": 10288,
+    "recipient_hhi": 0.00523
+  },
+  "size_bands": [
+    {
+      "band": "$100k-$500k",
+      "awards": 14808,
+      "share_of_awards_pct": 25.9,
+      "share_of_value_pct": 3.7
+    },
+    {
+      "band": "$25k-$100k",
+      "awards": 13468,
+      "share_of_awards_pct": 23.5,
+      "share_of_value_pct": 0.8
+    },
+    {
+      "band": "$2M-$10M",
+      "awards": 4427,
+      "share_of_awards_pct": 7.7,
+      "share_of_value_pct": 19.2
+    },
+    {
+      "band": "$500k-$2M",
+      "awards": 8175,
+      "share_of_awards_pct": 14.3,
+      "share_of_value_pct": 8.5
+    },
+    {
+      "band": "< $25k",
+      "awards": 14884,
+      "share_of_awards_pct": 26.0,
+      "share_of_value_pct": 0.2
+    },
+    {
+      "band": "> $10M",
+      "awards": 1458,
+      "share_of_awards_pct": 2.5,
+      "share_of_value_pct": 67.5
+    }
+  ],
+  "top_agencies": [
+    {
+      "agency": "Department of Defense",
+      "awards": 29464,
+      "value_usd": 64167232314.06,
+      "share_of_value_pct": 65.9
+    },
+    {
+      "agency": "Department of Homeland Security",
+      "awards": 2103,
+      "value_usd": 8246043909.8,
+      "share_of_value_pct": 8.5
+    },
+    {
+      "agency": "Department of Veterans Affairs",
+      "awards": 4866,
+      "value_usd": 6828327271.99,
+      "share_of_value_pct": 7.0
+    },
+    {
+      "agency": "Department of the Interior",
+      "awards": 3765,
+      "value_usd": 4131760061.09,
+      "share_of_value_pct": 4.2
+    },
+    {
+      "agency": "General Services Administration",
+      "awards": 4176,
+      "value_usd": 3532512612.7,
+      "share_of_value_pct": 3.6
+    },
+    {
+      "agency": "Department of State",
+      "awards": 2796,
+      "value_usd": 2816929377.24,
+      "share_of_value_pct": 2.9
+    },
+    {
+      "agency": "Department of Transportation",
+      "awards": 1868,
+      "value_usd": 2198542518.66,
+      "share_of_value_pct": 2.3
+    },
+    {
+      "agency": "Department of Health and Human Services",
+      "awards": 1787,
+      "value_usd": 1508538797.42,
+      "share_of_value_pct": 1.5
+    },
+    {
+      "agency": "Department of Justice",
+      "awards": 1794,
+      "value_usd": 1348855453.19,
+      "share_of_value_pct": 1.4
+    },
+    {
+      "agency": "Department of Agriculture",
+      "awards": 2689,
+      "value_usd": 1144061669.45,
+      "share_of_value_pct": 1.2
+    }
+  ],
+  "top_states": [
+    {
+      "state": "CA",
+      "awards": 5294,
+      "value_usd": 12467631782.05
+    },
+    {
+      "state": "TX",
+      "awards": 2710,
+      "value_usd": 8367897118.43
+    },
+    {
+      "state": "FL",
+      "awards": 2521,
+      "value_usd": 6366120460.7
+    },
+    {
+      "state": "GU",
+      "awards": 421,
+      "value_usd": 4237391480.34
+    },
+    {
+      "state": "WA",
+      "awards": 1349,
+      "value_usd": 3931680229.1
+    },
+    {
+      "state": "VA",
+      "awards": 2843,
+      "value_usd": 3312936847.41
+    },
+    {
+      "state": "AZ",
+      "awards": 1028,
+      "value_usd": 3041389042.37
+    },
+    {
+      "state": "HI",
+      "awards": 984,
+      "value_usd": 2998400412.41
+    },
+    {
+      "state": "MD",
+      "awards": 2742,
+      "value_usd": 2908133004.07
+    },
+    {
+      "state": "PA",
+      "awards": 1223,
+      "value_usd": 2506314953.65
+    },
+    {
+      "state": "AL",
+      "awards": 1632,
+      "value_usd": 2173854888.34
+    },
+    {
+      "state": "GA",
+      "awards": 1314,
+      "value_usd": 2115450895.76
+    },
+    {
+      "state": "NY",
+      "awards": 1466,
+      "value_usd": 2079836459.27
+    },
+    {
+      "state": "NC",
+      "awards": 1241,
+      "value_usd": 2017267208.49
+    },
+    {
+      "state": "AK",
+      "awards": 803,
+      "value_usd": 1999718039.68
+    }
+  ],
+  "competition": {
+    "sample_size": 1103,
+    "sample_share_of_population_pct": 1.9,
+    "sample_value_share_pct": 3.2,
+    "single_offer_share_pct": 35.0,
+    "median_offers": 2.0,
+    "mean_offers": 3.5,
+    "offers_distribution": [
+      {
+        "bucket": "1 offer",
+        "awards": 386,
+        "share_pct": 35.0
+      },
+      {
+        "bucket": "2 offers",
+        "awards": 169,
+        "share_pct": 15.3
+      },
+      {
+        "bucket": "3-5 offers",
+        "awards": 364,
+        "share_pct": 33.0
+      },
+      {
+        "bucket": "6-10 offers",
+        "awards": 144,
+        "share_pct": 13.1
+      },
+      {
+        "bucket": "11+ offers",
+        "awards": 40,
+        "share_pct": 3.6
+      }
+    ],
+    "by_size_band": [
+      {
+        "band": "$100k-$500k",
+        "sample_n": 241,
+        "single_offer_share_pct": 32.4,
+        "median_offers": 2.0
+      },
+      {
+        "band": "$25k-$100k",
+        "sample_n": 247,
+        "single_offer_share_pct": 34.8,
+        "median_offers": 2.0
+      },
+      {
+        "band": "$2M-$10M",
+        "sample_n": 115,
+        "single_offer_share_pct": 26.1,
+        "median_offers": 3.0
+      },
+      {
+        "band": "$500k-$2M",
+        "sample_n": 172,
+        "single_offer_share_pct": 29.7,
+        "median_offers": 3.0
+      },
+      {
+        "band": "< $25k",
+        "sample_n": 282,
+        "single_offer_share_pct": 46.8,
+        "median_offers": 2.0
+      },
+      {
+        "band": "> $10M",
+        "sample_n": 46,
+        "single_offer_share_pct": 19.6,
+        "median_offers": 3.0
+      }
+    ],
+    "by_fiscal_year": [
+      {
+        "fiscal_year": 2024,
+        "sample_n": 577,
+        "single_offer_share_pct": 33.4,
+        "median_offers": 2.0
+      },
+      {
+        "fiscal_year": 2025,
+        "sample_n": 526,
+        "single_offer_share_pct": 36.7,
+        "median_offers": 2.0
+      }
+    ],
+    "extent_competed": [
+      {
+        "label": "Full and open after exclusion of sources",
+        "awards": 389,
+        "share_pct": 35.3
+      },
+      {
+        "label": "Competed under SAP",
+        "awards": 325,
+        "share_pct": 29.5
+      },
+      {
+        "label": "Full and open competition",
+        "awards": 153,
+        "share_pct": 13.9
+      },
+      {
+        "label": "Not competed under SAP",
+        "awards": 90,
+        "share_pct": 8.2
+      },
+      {
+        "label": "Not available for competition",
+        "awards": 89,
+        "share_pct": 8.1
+      },
+      {
+        "label": "Not competed",
+        "awards": 57,
+        "share_pct": 5.2
+      }
+    ],
+    "set_aside_share_of_awards_pct": 42.4,
+    "set_aside_share_of_value_pct": 22.6
+  },
+  "duration_median_days": 190
+}

@@ -1,0 +1,76 @@
+// ============================================================================
+// Measures for fact_awards.csv. Paste each into Power BI Desktop:
+// Modeling > New measure, then paste the definition.
+// Table name assumed: fact_awards
+// ============================================================================
+
+Total Award Value = SUM ( fact_awards[award_amount_usd] )
+
+Awards = COUNTROWS ( fact_awards )
+
+Median Award =
+MEDIANX ( fact_awards, fact_awards[award_amount_usd] )
+
+Average Award =
+AVERAGEX ( fact_awards, fact_awards[award_amount_usd] )
+
+// --- concentration -----------------------------------------------------------
+// Share of value held by the largest 1% of awards in the current filter context.
+Top 1% Awards Value Share =
+VAR Ranked =
+    ADDCOLUMNS (
+        fact_awards,
+        "@rank", RANKX ( fact_awards, fact_awards[award_amount_usd], , DESC, DENSE )
+    )
+VAR Total = [Awards]
+VAR Cutoff = MAX ( 1, ROUNDUP ( Total * 0.01, 0 ) )
+VAR TopValue =
+    SUMX ( FILTER ( Ranked, [@rank] <= Cutoff ), fact_awards[award_amount_usd] )
+RETURN
+    DIVIDE ( TopValue, [Total Award Value] )
+
+Recipient Value Share (Top 10) =
+VAR ByRecipient =
+    ADDCOLUMNS (
+        VALUES ( fact_awards[recipient_key] ),
+        "@value", CALCULATE ( [Total Award Value] )
+    )
+VAR Top10 =
+    TOPN ( 10, ByRecipient, [@value], DESC )
+RETURN
+    DIVIDE ( SUMX ( Top10, [@value] ), [Total Award Value] )
+
+// --- competition (sample only: filter where in_competition_sample = TRUE) -----
+Sample Awards =
+CALCULATE ( [Awards], fact_awards[in_competition_sample] = TRUE )
+
+Single Offer Awards =
+CALCULATE (
+    [Awards],
+    fact_awards[in_competition_sample] = TRUE,
+    fact_awards[offers_received] = 1
+)
+
+Single Offer Share % =
+DIVIDE ( [Single Offer Awards], [Sample Awards] )
+
+Median Offers =
+CALCULATE (
+    MEDIANX ( fact_awards, fact_awards[offers_received] ),
+    fact_awards[in_competition_sample] = TRUE
+)
+
+Set-Aside Value Share % =
+DIVIDE (
+    CALCULATE ( [Total Award Value], fact_awards[is_set_aside] = TRUE ),
+    [Total Award Value]
+)
+
+// --- time intelligence on the star schema (relationship to dim_date) ---------
+Awards Previous Fiscal Year =
+CALCULATE ( [Awards], DATEADD ( dim_date[date], -1, YEAR ) )
+
+Value YoY % =
+VAR Prev = CALCULATE ( [Total Award Value], DATEADD ( dim_date[date], -1, YEAR ) )
+RETURN
+    DIVIDE ( [Total Award Value] - Prev, Prev )
