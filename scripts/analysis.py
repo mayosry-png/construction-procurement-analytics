@@ -16,6 +16,8 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "processed", "awards.csv")
+if not os.path.exists(DATA):
+    DATA += ".gz"
 FIND = os.path.join(ROOT, "findings")
 DASH = os.path.join(ROOT, "dashboard")
 PBI = os.path.join(ROOT, "powerbi")

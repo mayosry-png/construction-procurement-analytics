@@ -105,7 +105,7 @@ median ${fy[2025]['median_award_usd']:,.0f}.
 ```
 scripts/fetch_awards.py     download award records by fiscal year and amount band (resumable)
 scripts/fetch_details.py    random sample + per-award detail for FPDS competition fields
-scripts/build_dataset.py    de-duplicate, derive fields, write data/processed/awards.csv
+scripts/build_dataset.py    de-duplicate, derive fields, write data/processed/awards.csv.gz
 scripts/analysis.py         headline metrics, Power BI star schema, dashboard data
 scripts/build_dashboard.py  inline data into dashboard/index.html
 scripts/write_readme.py     render this file from findings/metrics.json
@@ -125,7 +125,7 @@ python -m unittest discover tests
 ```
 
 The download is a snapshot: USAspending keeps revising award records, so a re-run months later
-will produce slightly different totals. `data/processed/awards.csv` is committed so the analysis
+will produce slightly different totals. `data/processed/awards.csv.gz` is committed so the analysis
 is reproducible without re-downloading.
 
 ## Power BI

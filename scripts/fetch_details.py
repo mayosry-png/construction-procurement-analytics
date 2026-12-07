@@ -31,6 +31,8 @@ def load_population():
     """Awards in the analysis population, read back from data/processed/awards.csv."""
     import csv
     path = os.path.join(ROOT, "data", "processed", "awards.csv")
+    if not os.path.exists(path):
+        path += ".gz"
     pop = []
     with open(path) as f:
         for r in csv.DictReader(f):

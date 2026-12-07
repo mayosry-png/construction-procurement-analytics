@@ -7,6 +7,8 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AWARDS = os.path.join(ROOT, "data", "processed", "awards.csv")
+if not os.path.exists(AWARDS):
+    AWARDS += ".gz"
 METRICS = os.path.join(ROOT, "findings", "metrics.json")
 
 

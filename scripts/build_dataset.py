@@ -119,7 +119,8 @@ def main():
     df = df.sort_values(["fiscal_year", "award_amount"], ascending=[True, False])
     path = os.path.join(OUT, "awards.csv")
     df.to_csv(path, index=False)
-    print("wrote", path, df.shape)
+    df.to_csv(path + ".gz", index=False, compression="gzip")
+    print("wrote", path, "and", path + ".gz", df.shape)
 
     # headline diagnostics
     for fy, g in df.groupby("fiscal_year"):
